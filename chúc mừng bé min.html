@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chúc mừng MIN — 15 câu</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      background:#000;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      color:#fff;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* Star field */
+    .stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+    .star{position:absolute;width:2px;height:2px;background:transparent;border-radius:50%;box-shadow:0 0 6px 2px rgba(255,255,255,0.9);opacity:.9;animation:twinkle 3s infinite ease-in-out}
+    @keyframes twinkle{0%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}100%{opacity:.15;transform:scale(.8)}}
+
+    /* Main card */
+    .card{
+      position:relative;
+      width:92vw;
+      max-width:980px;
+      height:72vh;
+      max-height:720px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      box-shadow:0 8px 40px rgba(0,0,0,0.8), inset 0 0 80px rgba(255,255,255,0.02);
+      overflow:hidden;
+      z-index:2;
+      padding:18px;
+      display:flex;
+      gap:12px;
+      transform-origin:center center;
+      transition:transform 0.6s cubic-bezier(.2,.9,.3,1);
+    }
+
+    /* 6 layers/columns */
+    .col{
+      flex:1;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .ticker{
+      position:absolute;
+      left:50%;transform:translateX(-50%);
+      width:110%;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      text-align:center;
+      will-change:transform;
+    }
+
+    .line{
+      font-size:clamp(14px,2.2vw,22px);
+      font-weight:700;
+      letter-spacing:0.6px;
+      text-transform:uppercase;
+      color:transparent;
+      -webkit-background-clip:text;
+      background-clip:text;
+      background-image:linear-gradient(90deg,#fffefe, #ffd6e8, #fff7b6);
+      filter:drop-shadow(0 0 8px rgba(255,200,255,0.18));
+      text-shadow:0 0 6px rgba(255,200,255,0.12);
+      padding:6px 10px;
+      border-radius:10px;
+      backdrop-filter: blur(6px);
+      transform-origin:center;
+      animation:glow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes glow{
+      0%{filter:drop-shadow(0 0 2px rgba(255,255,255,0.06)); transform:translateY(0) scale(1)}
+      50%{filter:drop-shadow(0 0 18px rgba(255,210,255,0.35)); transform:translateY(2px) scale(1.02)}
+      100%{filter:drop-shadow(0 0 2px rgba(255,255,255,0.06)); transform:translateY(0) scale(1)}
+    }
+
+    /* small subtitle */
+    .title{
+      position:absolute;top:14px;left:18px;font-size:14px;opacity:.9
+    }
+
+    /* controls */
+    .controls{position:absolute;right:16px;top:12px;display:flex;gap:8px;z-index:4}
+    .btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:#fff;cursor:pointer;font-weight:600}
+    .btn:active{transform:translateY(1px)}
+
+    /* responsive tweaks */
+    @media (max-width:700px){
+      .card{height:78vh;padding:12px}
+      .title{font-size:12px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="card" id="card">
+    <div class="title">15 câu chúc của em trai — Gửi chị MIN</div>
+    <div class="controls">
+      <button class="btn" id="toggleRotate">Bật/Xoay 360°</button>
+      <button class="btn" id="regen">Chạy lại</button>
+    </div>
+
+    <!-- Six columns (layers) -->
+    <div class="col"><div class="ticker" data-col="0"></div></div>
+    <div class="col"><div class="ticker" data-col="1"></div></div>
+    <div class="col"><div class="ticker" data-col="2"></div></div>
+    <div class="col"><div class="ticker" data-col="3"></div></div>
+    <div class="col"><div class="ticker" data-col="4"></div></div>
+    <div class="col"><div class="ticker" data-col="5"></div></div>
+  </div>
+
+  <script>
+    // 15 lời chúc tiếng Việt ngắn gọn, ấm áp từ em trai dành cho chị MIN
+    const messages = [
+      "Chúc chị MIN và bé gái luôn mạnh khỏe, hạnh phúc.",
+      "Bé MIN sẽ mang cả thế giới màu hồng đến nhà mình.",
+      "Chúc chị snabbt ngủ được nhiều hơn và có thời gian cho bản thân.",
+      "Chúc bé lớn lên ngoan ngoãn, hay cười, mau biết đi.",
+      "Mong MIN bé có giấc ngủ êm ái và những giây phút ngọt ngào.",
+      "Chúc mẹ mau khỏe, sữa về mẹ đủ cho bé bú.",
+      "Nhớ rằng em luôn bên cạnh khi chị cần giúp đỡ.",
+      "Chúc MIN có tương lai tươi sáng như vì sao trên trời.",
+      "Mỗi ngày sẽ tràn ngập tiếng cười và tình yêu thương.",
+      "Chúc chị kiên nhẫn và tận hưởng từng khoảnh khắc bé lớn.",
+      "Bé sẽ là phép màu nhỏ khiến cả nhà rạng rỡ.",
+      "Mong bé khoẻ mạnh, thông minh và hiền hậu.",
+      "Chúc cả gia đình luôn đầy ắp tiếng cười và yên bình.",
+      "Em hứa sẽ giữ bé MIN chơi cùng khi bé lớn.",
+      "Yêu chị và bé MIN nhiều lắm — chúc mừng gia đình mình!"
+    ];
+
+    // Random star field generation
+    const starsRoot = document.getElementById('stars');
+    const starCount = 90;
+    for(let i=0;i<starCount;i++){
+      const s = document.createElement('div');
+      s.className='star';
+      const x = Math.random()*100;
+      const y = Math.random()*100;
+      const size = 1 + Math.random()*2.5;
+      const delay = Math.random()*3;
+      s.style.left = x + '%';
+      s.style.top = y + '%';
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.animationDelay = delay + 's';
+      s.style.opacity = 0.15 + Math.random()*0.85;
+      starsRoot.appendChild(s);
+    }
+
+    // Put messages into 6 tickers, distributing messages across columns
+    const tickers = Array.from(document.querySelectorAll('.ticker'));
+
+    function populateTickers(){
+      tickers.forEach(t=>t.innerHTML = '');
+      // We will duplicate the messages so the scroll looks continuous
+      const perCol = Math.ceil(messages.length / tickers.length);
+      // create an index pointer so messages spread round-robin
+      let idx = 0;
+      for(let round=0; round<perCol; round++){
+        for(let c=0;c<tickers.length;c++){
+          const msg = messages[idx % messages.length];
+          const el = document.createElement('div');
+          el.className='line';
+          el.textContent = msg;
+          // slight scale/rotation variation per column for depth
+          const colIndex = Number(tickers[c].dataset.col || c);
+          el.style.transform = `translateZ(0) rotate(${(colIndex - 2.5) * 2.6}deg)`;
+          tickers[c].appendChild(el);
+          idx++;
+        }
+      }
+      // Duplicate once for smooth loop
+      tickers.forEach(t=>{
+        const clone = t.cloneNode(true);
+        t.parentNode.appendChild(clone);
+        clone.style.top = t.offsetHeight + 'px';
+        clone.classList.add('ticker-dup');
+      });
+    }
+
+    function startScroll(){
+      tickers.forEach((t,i)=>{
+        // each column scrolls at slightly different speed
+        const speed = 30 + i*6 + Math.random()*10; // px per second
+        animateTicker(t, speed);
+        const dup = t.parentNode.querySelector('.ticker-dup');
+        if(dup) animateTicker(dup, speed);
+      });
+    }
+
+    let running = false;
+    function animateTicker(el, speed){
+      cancelAnimationFrame(el._raf || 0);
+      const parentH = el.parentNode.clientHeight;
+      const totalH = el.scrollHeight;
+      let y = -totalH; // start off top
+      const loop = () => {
+        y += speed * (1/60);
+        if(y > parentH + totalH) y = -totalH;
+        el.style.transform = `translateY(${y}px)`;
+        el._raf = requestAnimationFrame(loop);
+      };
+      el._raf = requestAnimationFrame(loop);
+    }
+
+    // Rotation control
+    const card = document.getElementById('card');
+    let rotating = false;
+    document.getElementById('toggleRotate').addEventListener('click', ()=>{
+      rotating = !rotating;
+      if(rotating){
+        card.style.transition = 'transform 6s linear';
+        card.style.transform = 'rotate(360deg)';
+        // after rotate, reset to allow repeat
+        setTimeout(()=>{ card.style.transition='transform 0.6s cubic-bezier(.2,.9,.3,1)'; card.style.transform='rotate(0deg)'; rotating=false }, 6100);
+      } else {
+        card.style.transform = 'rotate(0deg)';
+      }
+    });
+
+    // Regen button
+    document.getElementById('regen').addEventListener('click', ()=>{
+      // stop old rafs
+      tickers.forEach(t=>{ if(t._raf) cancelAnimationFrame(t._raf); const dup = t.parentNode.querySelector('.ticker-dup'); if(dup && dup._raf) cancelAnimationFrame(dup._raf); });
+      // remove duplicates
+      document.querySelectorAll('.ticker-dup').forEach(el=>el.remove());
+      populateTickers();
+      startScroll();
+    });
+
+    // init
+    populateTickers();
+    startScroll();
+
+    // Make some stars pulse on click for fun
+    document.body.addEventListener('click', (e)=>{
+      const s = document.createElement('div');
+      s.className='star';
+      s.style.left = (e.clientX / window.innerWidth * 100) + '%';
+      s.style.top = (e.clientY / window.innerHeight * 100) + '%';
+      s.style.width='3px'; s.style.height='3px';
+      s.style.animationDuration = '1.6s';
+      starsRoot.appendChild(s);
+      setTimeout(()=>s.remove(),2000);
+    });
+
+    // Accessibility: press R to regenerate, Space to rotate
+    window.addEventListener('keydown', (ev)=>{
+      if(ev.key.toLowerCase() === 'r') document.getElementById('regen').click();
+      if(ev.code === 'Space') { ev.preventDefault(); document.getElementById('toggleRotate').click(); }
+    });
+
+    // Make layout adjust on resize (recreate duplicates)
+    let resizeTO;
+    window.addEventListener('resize', ()=>{
+      clearTimeout(resizeTO); resizeTO = setTimeout(()=>{ document.getElementById('regen').click(); },300);
+    });
+
+  </script>
+</body>
+</html>
